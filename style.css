@@ -1,0 +1,543 @@
+/*==================================================
+                BLUE GALAXY PORTRAIT
+                    STYLE.CSS
+==================================================*/
+
+/*------------------------------
+    RESET
+------------------------------*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/*------------------------------
+    BODY
+------------------------------*/
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    background:#000;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+}
+
+/*------------------------------
+    CANVAS
+------------------------------*/
+
+#canvas{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    display:block;
+
+}
+
+/*------------------------------
+    MENSAJE
+------------------------------*/
+
+#message{
+
+     display:none;
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:60px;
+
+    transform:translateX(-50%) translateY(30px);
+
+    width:80%;
+
+    max-width:700px;
+
+    text-align:center;
+
+    color:white;
+
+    opacity:0;
+
+    transition:
+    opacity 2s,
+    transform 2s;
+
+    pointer-events:none;
+
+}
+
+/* Cuando JS agregue la clase */
+
+#message.show{
+
+    opacity:1;
+
+    transform:translateX(-50%) translateY(0);
+
+}
+
+#message h1{
+
+    font-size:3rem;
+
+    margin-bottom:15px;
+
+    color:#66ccff;
+
+    text-shadow:
+
+        0 0 10px #66ccff,
+
+        0 0 25px #3ca9ff,
+
+        0 0 45px #1b82ff;
+
+}
+
+#message p{
+
+    font-size:1.2rem;
+
+    line-height:34px;
+
+    color:#dddddd;
+
+}
+
+/*------------------------------
+    MEMORY CARD
+------------------------------*/
+
+#memoryCard{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%) scale(.9);
+
+    width:340px;
+
+    padding:22px;
+
+    border-radius:20px;
+
+    background:rgba(15,20,40,.55);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(120,180,255,.35);
+
+    box-shadow:0 0 25px rgba(80,170,255,.25);
+
+    text-align:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+        opacity .45s,
+        transform .45s,
+        visibility .45s;
+
+    z-index:20;
+
+}
+
+#memoryCard.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:
+        translate(-50%,-50%)
+        scale(1);
+
+}
+
+#memoryImage{
+
+    width:100%;
+
+    border-radius:14px;
+
+    margin-bottom:18px;
+
+    display:block;
+
+    object-fit:cover;
+
+}
+
+#closeMemory{
+
+    position:absolute;
+
+    top:-18px;
+
+    right:-18px;
+
+    width:58px;
+
+    height:58px;
+
+    border:none;
+
+    cursor:pointer;
+
+    background:linear-gradient(
+        180deg,
+        #67ffe5 0%,
+        #49e6d2 55%,
+        #31cbb8 100%
+    );
+
+    clip-path:path("M29 52 C13 42 3 30 3 17 C3 7 11 0 20 0 C25 0 29 3 29 7 C29 3 33 0 38 0 C47 0 55 7 55 17 C55 30 45 42 29 52 Z");
+
+    box-shadow:
+        0 8px 0 #179e93,
+        0 12px 22px rgba(0,0,0,.45),
+        inset 0 4px 8px rgba(255,255,255,.45),
+        inset 0 -5px 8px rgba(0,0,0,.18);
+
+    transition:
+        transform .18s,
+        filter .18s;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:100;
+
+}
+
+#closeMemory span{
+
+    width:28px;
+
+    height:28px;
+
+    border-radius:50%;
+
+    background:#f3ffff;
+
+    color:#4abfb7;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.9),
+        0 0 6px rgba(0,0,0,.2);
+
+}
+
+
+#memoryTitle{
+
+    color:#8fd3ff;
+
+    font-size:28px;
+
+    margin-bottom:12px;
+
+    text-shadow:
+        0 0 12px rgba(120,190,255,.7);
+
+}
+
+#memoryText{
+
+    color:white;
+
+    line-height:1.7;
+
+    font-size:17px;
+
+}
+
+/*------------------------------
+    INSTRUCCIONES
+------------------------------*/
+
+#instructions{
+
+    position:fixed;
+
+    bottom:30px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:20px;
+
+    letter-spacing:1px;
+
+    text-shadow:0 0 15px #4aa8ff;
+
+    z-index:15;
+
+    animation:pulse 2.5s infinite;
+
+}
+
+#memoryCounter{
+
+    position:fixed;
+
+    top:25px;
+
+    right:25px;
+
+    color:#8fd3ff;
+
+    font-size:18px;
+
+    text-shadow:0 0 12px #3ba4ff;
+
+    z-index:15;
+
+}
+
+@keyframes pulse{
+
+    0%{
+        opacity:.45;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:.45;
+    }
+
+}
+
+/*==================================================
+                POEMA
+==================================================*/
+
+#poemContainer{
+
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    width:80%;
+
+    max-width:900px;
+
+    text-align:center;
+
+    z-index:30;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+        opacity 2s;
+
+}
+
+#poemContainer.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+#poemText{
+
+    color:white;
+
+    font-size:32px;
+
+    line-height:70px;
+
+    text-shadow:
+
+        0 0 10px #66ccff,
+
+        0 0 25px #3ca9ff;
+
+}
+
+#continueButton{
+
+    display:none;
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:70px;
+
+    transform:translateX(-50%);
+
+    padding:18px 55px;
+
+    border:none;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        180deg,
+        #2b4e84,
+        #162c4b
+    );
+
+    border:2px solid rgba(120,190,255,.45);
+
+    color:white;
+
+    font-size:23px;
+
+    font-weight:700;
+
+    letter-spacing:.8px;
+
+    cursor:pointer;
+
+    backdrop-filter:blur(14px);
+
+    box-shadow:
+        0 0 20px rgba(90,170,255,.35),
+        inset 0 2px 8px rgba(255,255,255,.18),
+        inset 0 -10px 18px rgba(0,0,0,.25);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    transition:
+        opacity .8s,
+        transform .35s,
+        box-shadow .35s;
+
+}
+
+#continueButton::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:60%;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.45),
+        transparent
+    );
+
+    transform:skewX(-25deg);
+
+}
+
+#continueButton.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+#continueButton:hover{
+
+    transform:
+        translateX(-50%)
+        scale(1.05);
+
+    box-shadow:
+        0 0 35px rgba(120,210,255,.8),
+        inset 0 2px 10px rgba(255,255,255,.22);
+
+}
+
+#continueButton:hover::before{
+
+    left:170%;
+
+    transition:1s;
+
+}
+
+#continueButton:active{
+
+    transform:
+        translateX(-50%)
+        scale(.98);
+
+}
+
+/*------------------------------
+    RESPONSIVE
+------------------------------*/
+
+@media(max-width:768px){
+
+    #message h1{
+
+        font-size:2.2rem;
+
+    }
+
+    #message p{
+
+        font-size:1rem;
+
+        line-height:28px;
+
+    }
+
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Blue Galaxy Portrait</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+   <!-- Canvas principal -->
+<canvas id="canvas"></canvas>
+
+<!-- Tarjeta del recuerdo -->
+<div id="memoryCard">
+
+    <button id="closeMemory">
+
+    <span>✕</span>
+
+    </button>
+<img
+    id="memoryImage"
+    src=""
+    alt="Recuerdo"
+>
+<video
+    id="memoryVideo"
+    controls
+    playsinline
+    preload="metadata"
+    style="display:none; width:100%; border-radius:14px;"
+></video>
+
+    <h2 id="memoryTitle"></h2>
+
+    <p id="memoryText"></p>
+
+</div>
+    <!-- Imagen que leerá JavaScript -->
+    <img
+        id="portrait"
+        src="Collage.png"
+        alt="Retrato"
+        hidden
+    >
+    <!-- Mensaje final -->
+    <div id="message">
+
+        <h1>Para Ti 💙</h1>
+
+        <p>
+            Incluso si el universo estuviera formado por millones
+            de pequeñas estrellas...
+            siempre terminaría encontrándote.
+        </p>
+
+    </div>
+
+    <!-- Contenedor del poema -->
+<div id="poemContainer">
+
+    <div id="poemText"></div>
+
+    <button id="continueButton">
+
+      ✨ Descubre lo que te hice mi amor
+
+    </button>
+
+</div>
+
+    <!-- Música (la activaremos después) -->
+    <audio
+        id="music"
+        loop
+        preload="auto">
+
+        <source
+            src="Ave maria.mp4"
+            type="audio/mpeg">
+
+    </audio>
+
+    <!-- Indicaciones -->
+    <div id="instructions">
+
+   Juguemos un poco amor...<br>
+    Acércate a las estrellas especiales ✨
+
+    </div>
+
+ <!-- Contador de recuerdos -->
+<div id="memoryCounter">
+
+    0 / 5 recuerdos descubiertos
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
